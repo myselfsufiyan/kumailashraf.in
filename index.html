@@ -285,6 +285,14 @@ body{animation:page-fade-in .35s ease}
 /* ─── NAV ACTIVE ─── */
 .nav-links a.nav-active{color:var(--gold)}
 
+/* ─── HERO LIGHTBOX ─── */
+.hero-photo{cursor:zoom-in}
+.hero-lb{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
+.hero-lb.open{display:flex}
+.hero-lb-img{max-width:85vw;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.hero-lb-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.hero-lb-close:hover{background:rgba(255,255,255,.2)}
+
 /* ─── RESPONSIVE ─── */
 @media(max-width:768px){
   .nav-links{display:none}
@@ -358,8 +366,8 @@ body{animation:page-fade-in .35s ease}
     <div class="hero-pattern"></div>
   </div>
   <div class="hero-content">
-    <div class="hero-photo">
-      <img src="kumail_ashraf.jpeg" alt="Shaykh Syed Kumail Ashraf" loading="eager">
+    <div class="hero-photo" onclick="openHeroLB()">
+      <img src="kumail_ashraf.jpeg" alt="Shaykh Syed Kumail Ashraf" id="heroImg" loading="eager">
     </div>
     <div class="hero-lineage">Al‑Ashrafi ul‑Jilani • Qadriyah • Chishtiyah</div>
     <h1>Shaykh Syed <span class="gold">Kumail Ashraf</span></h1>
@@ -734,6 +742,12 @@ body{animation:page-fade-in .35s ease}
   </div>
 </section>
 
+<!-- ═══ HERO LIGHTBOX ═══ -->
+<div class="hero-lb" id="heroLb" onclick="if(event.target===this)closeHeroLB()">
+  <button class="hero-lb-close" onclick="closeHeroLB()" aria-label="Close">&#x2715;</button>
+  <img src="" id="heroLbImg" class="hero-lb-img" alt="Shaykh Syed Kumail Ashraf">
+</div>
+
 <!-- ═══ FLOATING BUTTONS ═══ -->
 <a href="https://wa.me/918286802786" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.858L0 24l6.302-1.513A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-5.001-1.368l-.359-.214-3.72.892.924-3.619-.234-.371A9.773 9.773 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
@@ -750,6 +764,40 @@ body{animation:page-fade-in .35s ease}
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ─── RANDOM HERO PHOTO ───
+var HERO_IMGS = [
+  'kumail_ashraf.jpeg',
+  'gallery/kumail_ashraf_1.jpeg',
+  'gallery/kumail_ashraf_2.jpeg',
+  'gallery/kumail_ashraf_4.jpeg',
+  'gallery/kumail_ashraf_6.jpeg',
+  'gallery/kumail_ashraf_12.jpeg',
+  'gallery/kumail_ashraf_13.jpeg',
+  'gallery/kumail_ashraf_24.jpeg',
+  'gallery/kumail_ashraf_28.jpeg',
+  'gallery/kumail_ashraf_29.jpeg',
+  'gallery/kumail_ashraf_30.jpeg',
+  'gallery/kumail_ashraf_34.jpeg'
+];
+var heroImg = document.getElementById('heroImg');
+heroImg.src = HERO_IMGS[Math.floor(Math.random() * HERO_IMGS.length)];
+
+// ─── HERO LIGHTBOX ───
+var heroLb = document.getElementById('heroLb');
+var heroLbImg = document.getElementById('heroLbImg');
+function openHeroLB() {
+  heroLbImg.src = heroImg.src;
+  heroLb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeHeroLB() {
+  heroLb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeHeroLB();
+});
 
 // ─── THEME SYSTEM ───
 var THEMES = window._THEMES;
