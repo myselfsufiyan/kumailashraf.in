@@ -13,6 +13,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://kumailashraf.in">
 <link rel="canonical" href="https://kumailashraf.in">
+<meta name="theme-color" id="tcm" content="#090d0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -34,6 +35,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NGMFW2H3');</script>
 <!-- End Google Tag Manager -->
 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Shaykh Syed Kumail Ashraf",
+  "alternateName":["Huzoor Shaykh-ul-Hind","Peer Syed Kumail Ashraf al-Ashrafi"],
+  "birthDate":"1932",
+  "deathDate":"2020-11-05",
+  "description":"Islamic scholar, Sufi guide, orator, poet, and institution builder of the Ashrafi spiritual lineage.",
+  "url":"https://kumailashraf.in",
+  "image":"https://kumailashraf.in/kumail_ashraf.jpeg",
+  "jobTitle":"Islamic Scholar and Sufi Guide",
+  "nationality":{"@type":"Country","name":"India"},
+  "sameAs":["https://www.facebook.com/peersyedshahkumailashraf/","https://www.youtube.com/channel/UCT1C4It12eukD-OhpeJfEUQ","https://www.instagram.com/p/CnubScVNlej/"]
+}
+</script>
+
 <!-- Apply theme before first paint to prevent flash -->
 <script>
 (function(){
@@ -50,6 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   r.setAttribute('data-theme',t.n);
   window._THEMES=T;
   window._THEME_IDX=+i;
+  var tcm=document.getElementById('tcm');if(tcm)tcm.content=t['--bg'];
 })();
 </script>
 
@@ -240,6 +259,32 @@ ul{list-style:none}
 .footer a{color:var(--gold);transition:opacity .3s}
 .footer a:hover{opacity:.7}
 
+/* ─── PROGRESS BAR ─── */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--gradient);z-index:2000;transition:width .1s linear;border-radius:0 2px 2px 0}
+
+/* ─── BACK TO TOP ─── */
+.btt{position:fixed;bottom:84px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid rgba(var(--gold-rgb),.2);color:var(--gold);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:900;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s,border-color .3s;pointer-events:none}
+.btt.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.btt:hover{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+
+/* ─── WA FLOAT ─── */
+.wa-float{position:fixed;bottom:28px;right:24px;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:900;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+
+/* ─── STATS STRIP ─── */
+.stats-strip{padding:60px 0;background:var(--bg2);border-top:1px solid rgba(var(--gold-rgb),.06);border-bottom:1px solid rgba(var(--gold-rgb),.06)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;max-width:800px;margin:0 auto}
+.stat-item{}
+.stat-num{font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-label{font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-top:6px}
+
+/* ─── PAGE FADE ─── */
+@keyframes page-fade-in{from{opacity:0}to{opacity:1}}
+body{animation:page-fade-in .35s ease}
+
+/* ─── NAV ACTIVE ─── */
+.nav-links a.nav-active{color:var(--gold)}
+
 /* ─── RESPONSIVE ─── */
 @media(max-width:768px){
   .nav-links{display:none}
@@ -251,6 +296,9 @@ ul{list-style:none}
   .form-row{grid-template-columns:1fr}
   .hero-photo{width:140px;height:140px}
   .theme-dots{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .btt{bottom:84px;right:16px}
+  .wa-float{bottom:28px;right:16px}
 }
 </style>
 </head>
@@ -258,6 +306,8 @@ ul{list-style:none}
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGMFW2H3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="progress-bar" id="progressBar"></div>
 
 <!-- ═══ NAVBAR ═══ -->
 <nav class="navbar" id="navbar">
@@ -332,6 +382,30 @@ ul{list-style:none}
     </div>
   </div>
 </section>
+
+<!-- ═══ STATS STRIP ═══ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" data-reveal>
+        <div class="stat-num" data-count="6" data-suffix="+">0</div>
+        <div class="stat-label">Institutions Founded</div>
+      </div>
+      <div class="stat-item" data-reveal>
+        <div class="stat-num" data-count="45" data-suffix="+">0</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div class="stat-item" data-reveal>
+        <div class="stat-num" data-count="3" data-suffix="+">0</div>
+        <div class="stat-label">Countries of Reach</div>
+      </div>
+      <div class="stat-item" data-reveal>
+        <div class="stat-num" data-count="88" data-suffix="">0</div>
+        <div class="stat-label">Years of Life</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ LIFE SECTIONS ═══ -->
 <div id="life">
@@ -660,6 +734,12 @@ ul{list-style:none}
   </div>
 </section>
 
+<!-- ═══ FLOATING BUTTONS ═══ -->
+<a href="https://wa.me/918286802786" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.858L0 24l6.302-1.513A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-5.001-1.368l-.359-.214-3.72.892.924-3.619-.234-.371A9.773 9.773 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
 <!-- ═══ FOOTER ═══ -->
 <footer class="footer">
   <div class="container">
@@ -683,6 +763,7 @@ function setTheme(idx) {
   currentIdx = idx;
   sessionStorage.setItem('themeIdx', String(idx));
   updateDots();
+  var tcm = document.getElementById('tcm'); if (tcm) tcm.content = t['--bg'];
 }
 
 function updateDots() {
@@ -692,12 +773,6 @@ function updateDots() {
 }
 
 updateDots();
-
-// ─── NAVBAR SCROLL ───
-var navbar = document.getElementById('navbar');
-window.addEventListener('scroll', function() {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-});
 
 // ─── MOBILE MENU ───
 function toggleMenu() {
@@ -711,6 +786,28 @@ function closeMenu() {
   document.body.style.overflow = '';
 }
 
+// ─── SCROLL HANDLER (progress bar + back-to-top + navbar + nav active) ───
+var navbar = document.getElementById('navbar');
+var progressBar = document.getElementById('progressBar');
+var btt = document.getElementById('btt');
+var navSections = document.querySelectorAll('section[id], div[id]');
+
+window.addEventListener('scroll', function() {
+  var scrollTop = window.scrollY;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight * 100) : 0) + '%';
+  navbar.classList.toggle('scrolled', scrollTop > 40);
+  btt.classList.toggle('show', scrollTop > 400);
+
+  var current = '';
+  navSections.forEach(function(s) {
+    if (scrollTop >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a) {
+    a.classList.toggle('nav-active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
 // ─── SCROLL REVEAL ───
 var revealObserver = new IntersectionObserver(function(entries) {
   entries.forEach(function(entry, i) {
@@ -722,11 +819,44 @@ var revealObserver = new IntersectionObserver(function(entries) {
 }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('[data-reveal]').forEach(function(el) { revealObserver.observe(el); });
 
+// ─── ANIMATED STAT COUNTERS ───
+var counterObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (!entry.isIntersecting) return;
+    var el = entry.target;
+    var target = +el.getAttribute('data-count');
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1200;
+    var start = performance.now();
+    function step(now) {
+      var progress = Math.min((now - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(function(el) { counterObserver.observe(el); });
+
 // ─── SMOOTH ANCHOR ───
 document.querySelectorAll('a[href^="#"]').forEach(function(a) {
   a.addEventListener('click', function(e) {
     var target = document.querySelector(a.getAttribute('href'));
     if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ─── PAGE TRANSITION ───
+document.querySelectorAll('a[href]').forEach(function(a) {
+  var href = a.getAttribute('href');
+  if (!href || href.charAt(0) === '#' || href.indexOf('://') !== -1 || href.startsWith('mailto') || a.target) return;
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.body.style.transition = 'opacity .25s ease';
+    document.body.style.opacity = '0';
+    setTimeout(function() { window.location.href = href; }, 260);
   });
 });
 

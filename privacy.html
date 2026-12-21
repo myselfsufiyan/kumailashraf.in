@@ -6,6 +6,7 @@
 <title>Privacy Policy — kumailashraf.in</title>
 <meta name="description" content="Privacy Policy for kumailashraf.in — Learn how we handle your information.">
 <link rel="canonical" href="https://kumailashraf.in/privacy.html">
+<meta name="theme-color" id="tcm" content="#090d0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -43,6 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   r.setAttribute('data-theme',t.n);
   window._THEMES=T;
   window._THEME_IDX=+i;
+  var tcm=document.getElementById('tcm');if(tcm)tcm.content=t['--bg'];
 })();
 </script>
 
@@ -130,10 +132,21 @@ a{text-decoration:none;color:inherit}
 .footer a{color:var(--gold);transition:opacity .3s}
 .footer a:hover{opacity:.7}
 
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--gradient);z-index:2000;transition:width .1s linear;border-radius:0 2px 2px 0}
+.btt{position:fixed;bottom:84px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid rgba(var(--gold-rgb),.2);color:var(--gold);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:900;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.btt.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.btt:hover{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+.wa-float{position:fixed;bottom:28px;right:24px;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;z-index:900;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+@keyframes page-fade-in{from{opacity:0}to{opacity:1}}
+body{animation:page-fade-in .35s ease}
+
 @media(max-width:768px){
   .nav-links{display:none}
   .menu-toggle{display:flex}
   .theme-dots{display:none}
+  .btt{right:16px}
+  .wa-float{right:16px}
 }
 </style>
 </head>
@@ -142,7 +155,9 @@ a{text-decoration:none;color:inherit}
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGMFW2H3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<nav class="navbar">
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="index.html" class="nav-brand">Kumail Ashraf</a>
     <div class="nav-links">
@@ -232,6 +247,11 @@ a{text-decoration:none;color:inherit}
   </div>
 </section>
 
+<a href="https://wa.me/918286802786" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.858L0 24l6.302-1.513A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 01-5.001-1.368l-.359-.214-3.72.892.924-3.619-.234-.371A9.773 9.773 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+</a>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
 <footer class="footer">
   <div class="container">
     <p>© <span id="year"></span> kumailashraf.in — All rights reserved</p>
@@ -253,6 +273,7 @@ function setTheme(idx) {
   currentIdx = idx;
   sessionStorage.setItem('themeIdx', String(idx));
   updateDots();
+  var tcm = document.getElementById('tcm'); if (tcm) tcm.content = t['--bg'];
 }
 
 function updateDots() {
@@ -262,6 +283,17 @@ function updateDots() {
 }
 
 updateDots();
+
+var navbar = document.getElementById('navbar');
+var progressBar = document.getElementById('progressBar');
+var btt = document.getElementById('btt');
+window.addEventListener('scroll', function() {
+  var scrollTop = window.scrollY;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight * 100) : 0) + '%';
+  navbar.classList.toggle('scrolled', scrollTop > 40);
+  btt.classList.toggle('show', scrollTop > 400);
+}, { passive: true });
 
 function toggleMenu() {
   document.getElementById('menuToggle').classList.toggle('active');
@@ -273,6 +305,17 @@ function closeMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
   document.body.style.overflow = '';
 }
+
+document.querySelectorAll('a[href]').forEach(function(a) {
+  var href = a.getAttribute('href');
+  if (!href || href.charAt(0) === '#' || href.indexOf('://') !== -1 || href.startsWith('mailto') || a.target) return;
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.body.style.transition = 'opacity .25s ease';
+    document.body.style.opacity = '0';
+    setTimeout(function() { window.location.href = href; }, 260);
+  });
+});
 </script>
 </body>
 </html>
