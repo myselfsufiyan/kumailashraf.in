@@ -157,18 +157,26 @@ ul{list-style:none}
 .lb-counter{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:.82rem;color:rgba(255,255,255,.6);letter-spacing:2px;z-index:2001}
 .lb-caption{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);font-size:.78rem;color:rgba(255,255,255,.4);letter-spacing:1px;z-index:2001;white-space:nowrap}
 
-/* ─── VIDEOS COMING SOON ─── */
+/* ─── VIDEOS SECTION ─── */
 .videos-section{padding:80px 0;background:var(--bg2)}
-.coming-soon-box{max-width:700px;margin:0 auto;text-align:center;padding:64px 40px;background:var(--bg-card);border:1px solid rgba(var(--gold-rgb),.08);border-radius:20px;position:relative;overflow:hidden}
-.coming-soon-box::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:400px;height:300px;background:rgba(var(--emerald-rgb),.06);border-radius:50%;filter:blur(60px);pointer-events:none}
-.cs-play{width:72px;height:72px;border-radius:50%;background:rgba(var(--gold-rgb),.08);border:2px solid rgba(var(--gold-rgb),.2);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;animation:cs-pulse 3s ease-in-out infinite}
-.cs-play svg{width:28px;height:28px;fill:var(--gold);opacity:.6;margin-left:4px}
-@keyframes cs-pulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),.2)}50%{box-shadow:0 0 0 16px rgba(var(--gold-rgb),0)}}
-.coming-soon-box h3{font-size:1.4rem;font-weight:700;margin-bottom:12px}
-.coming-soon-box p{color:var(--text-dim);font-size:.92rem;line-height:1.75;max-width:440px;margin:0 auto 28px}
+.live-banner{display:flex;align-items:center;gap:14px;padding:14px 28px;background:rgba(var(--gold-rgb),.05);border:1px solid rgba(var(--gold-rgb),.12);border-radius:50px;margin:0 auto 44px;cursor:pointer;transition:all .3s;text-decoration:none;color:var(--text-dim);font-size:.88rem;width:fit-content}
+.live-banner:hover{background:rgba(var(--gold-rgb),.1);border-color:var(--gold);color:var(--text);transform:translateY(-1px)}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex-shrink:0;animation:live-pulse 2s ease-in-out infinite}
+@keyframes live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}60%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}
+.live-banner svg{width:16px;height:16px;fill:var(--text-dim);flex-shrink:0;transition:fill .3s}
+.live-banner:hover svg{fill:var(--gold)}
+.videos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.video-card{background:var(--bg-card);border:1px solid rgba(var(--gold-rgb),.08);border-radius:var(--radius);overflow:hidden;transition:var(--transition)}
+.video-card:hover{border-color:rgba(var(--gold-rgb),.22);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.25)}
+.video-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000}
+.video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-title{padding:14px 16px 16px;font-size:.82rem;color:var(--text-dim);line-height:1.5;font-weight:500}
+.videos-footer{text-align:center;margin-top:48px}
 .cs-yt-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 28px;border-radius:50px;background:rgba(var(--gold-rgb),.08);border:1px solid rgba(var(--gold-rgb),.2);color:var(--gold);font-size:.88rem;font-weight:600;transition:all .3s;text-decoration:none}
 .cs-yt-btn:hover{background:rgba(var(--gold-rgb),.14);border-color:var(--gold);transform:translateY(-2px)}
 .cs-yt-btn svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:900px){.videos-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.videos-grid{grid-template-columns:1fr}}
 
 /* ─── FOOTER ─── */
 .footer{padding:40px 0;border-top:1px solid rgba(var(--gold-rgb),.06);text-align:center}
@@ -366,18 +374,131 @@ ul{list-style:none}
     <div class="section-header">
       <div class="section-label">Recordings</div>
       <h2 class="section-title">Video <span class="gold">Library</span></h2>
-      <p class="section-subtitle">Speeches, majalis, and programs</p>
+      <p class="section-subtitle">15 videos · Speeches, majalis, Urs gatherings, and programs</p>
     </div>
     <div class="section-divider"></div>
-    <div class="coming-soon-box">
-      <div class="cs-play">
-        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+
+    <!-- Live Banner -->
+    <a href="https://www.youtube.com/@syedkumailashraf6/live" target="_blank" rel="noopener" class="live-banner">
+      <div class="live-dot"></div>
+      <span>Live on YouTube — tap to watch if streaming now</span>
+      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+
+    <!-- Video Grid -->
+    <div class="videos-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/EwOBKHYCzug?rel=0&modestbranding=1" title="Monthly Mehfil e Mustafa" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Monthly Mehfil e Mustafa</div>
       </div>
-      <h3>Videos <span class="gold">Coming Soon</span></h3>
-      <p>We are curating a collection of speeches, majalis, spiritual gatherings, and programs of Shaykh Syed Kumail Ashraf. This section will be updated shortly.</p>
-      <a href="https://www.youtube.com/channel/UCT1C4It12eukD-OhpeJfEUQ" target="_blank" rel="noopener" class="cs-yt-btn">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/QseVXLssRHo?rel=0&modestbranding=1" title="Monthly Mehfil-e-Mustafa" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Monthly Mehfil-e-Mustafa</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/8n1KwI2FxQg?rel=0&modestbranding=1" title="Chadar Poshi & Dua | Urs E Huzoor Shaykh Ul Hind" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Chadar Poshi &amp; Dua · Urs E Huzoor Shaykh Ul Hind</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/W3HtYI-uQsw?rel=0&modestbranding=1" title="6th Annual Urs e Huzoor Shaykh Ul Hind" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">6th Annual Urs e Huzoor Shaykh Ul Hind</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/_gSI9cMV6C8?rel=0&modestbranding=1" title="6th Annual Urs-e-Huzoor Shaykh ul Hind | Day 1" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">6th Annual Urs e Huzoor Shaykh ul Hind · Day 1</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/VRSi9RUOZtE?rel=0&modestbranding=1" title="6th Annual Urs-e-Huzoor Shaykh ul Hind | Day 2" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">6th Annual Urs e Huzoor Shaykh ul Hind · Day 2</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/Mg43GmlME0o?rel=0&modestbranding=1" title="Day 2 | 6th Annual Urs | Mehfil E Sama Part 1" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Day 2 · 6th Annual Urs · Mehfil E Sama' Part 1</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/H2PV1_tuR2U?rel=0&modestbranding=1" title="Day 2 | 6th Annual Urs | Mehfil E Sama Part 2" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Day 2 · 6th Annual Urs · Mehfil E Sama' Part 2</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/CYabEEE9RgM?rel=0&modestbranding=1" title="Day 2 | 6th Annual Urs | Shajra Khwaani & Dua" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Day 2 · 6th Annual Urs · Shajra Khwaani &amp; Dua</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/kHAHtU-FJHk?rel=0&modestbranding=1" title="Manqbat: Main Nahi Mangta Zamane Se | Hafiz Umair Ashrafi" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Manqbat: Main Nahi Mangta Zamane Se · Hafiz Umair Ashrafi</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/22j0zH5M5yk?rel=0&modestbranding=1" title="Imaani Kamzori | Syed Rayhan Ashraf | 6th Annual Urs" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Imaani Kamzori · Syed Rayhan Ashraf · 6th Annual Urs</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YLaMj2olmeo?rel=0&modestbranding=1" title="Mehfil-e-Mustafa wa Jashn-e-Gausiya" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Mehfil-e-Mustafa wa Jashn-e-Gausiya</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/ryrHOHhp2co?rel=0&modestbranding=1" title="4th Annual Day Qadri Quran Classes | Monthly Mehfil e Mustafa" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">4th Annual Day · Qadri Quran Classes · Monthly Mehfil e Mustafa</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/L2zfirwFRVo?rel=0&modestbranding=1" title="4th Annual Day of Qadri Quran Classes | Mehfil e Mustafa" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">4th Annual Day of Qadri Quran Classes · Mehfil e Mustafa</div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/AYhD4TB-SUY?rel=0&modestbranding=1" title="Wo Shehr-E-Mohabbat | Hafiz Umair Ashrafi" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="video-title">Wo Shehr-E-Mohabbat Jahaa.n Mustafa Hai · Hafiz Umair Ashrafi</div>
+      </div>
+
+    </div>
+
+    <div class="videos-footer">
+      <a href="https://www.youtube.com/@syedkumailashraf6" target="_blank" rel="noopener" class="cs-yt-btn">
         <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/></svg>
-        Visit YouTube Channel
+        View Full Channel on YouTube
       </a>
     </div>
   </div>
